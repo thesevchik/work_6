@@ -1,4 +1,5 @@
 import numpy as np
+from matrix import *
 
 def main_menu():
     print("\n=== МЕНЮ ===")
@@ -35,26 +36,15 @@ def sub_menu_functions(massive):
         choice = input("Выберите подпункт (а-д) или '0' для выхода: ").strip().lower()
 
         if choice in ['а', 'a']:
-            working_massive[working_massive < 10] = 42
-            print("Результат замены элементов < 10 на 42:\n", working_massive)
+            change_nums(working_massive)
         elif choice in ['б', 'b']:
-            neg_indices = np.argwhere(working_massive < 0)
-            if len(neg_indices) == 0:
-                print("Отрицательных элементов нет.")
-            else:
-                print("Индексы отрицательных элементов [строка, столбец]:")
-                for idx in neg_indices:
-                    print(f"[{idx[0]}][{idx[1]}]")
+            find_negatives(working_massive)
         elif choice in ['в', 'v']:
-            print("Суммы по строкам:", np.sum(working_massive, axis=1))
-            print("Суммы по столбцам:", np.sum(working_massive, axis=0))
+            find_sums_rows_and_cols(working_massive)
         elif choice in ['г', 'g']:
-            print("Главная диагональ:", np.diagonal(working_massive))
-            print("Побочная диагональ:", np.diagonal(np.fliplr(working_massive)))
+            get_diagonals(working_massive)
         elif choice in ['д', 'd']:
-            col_sums = np.sum(working_massive, axis=0)
-            max_col = np.argmax(col_sums)
-            print(f"Столбец с макс. суммой: Индекс {max_col} (Сумма: {col_sums[max_col]})")
+            find_column_with_max_element(working_massive)
         elif choice == '3':
             break
 
