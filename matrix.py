@@ -1,6 +1,20 @@
 import numpy as np
 
 
+def create_by_hand(rows, cols):
+        massive = np.zeros((rows, cols), dtype=int)
+        print("Ввод элементов вручную: ")
+        for i in range(rows):
+            for j in range(cols):
+                while True:
+                    try:
+                        massive[i][j] = int(input(f"Введите элемент под индексом [{i}][{j}]: "))
+                        break
+                    except ValueError:
+                        print("Введите целое число.")
+        print("Массив успешно заполнен вручную.")
+        return massive
+
 def change_nums(working_massive):
     working_massive[working_massive < 10] = 42
     print("Результат замены элементов < 10 на 42:\n", working_massive)

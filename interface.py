@@ -74,18 +74,7 @@ def run_program():
             while True:
                 sub_choice = sub_menu_create()
                 if sub_choice == '1':
-                    massive = np.zeros((rows, cols), dtype=int)
-                    print("Ввод элементов вручную: ")
-                    for i in range(rows):
-                        for j in range(cols):
-                            while True:
-                                try:
-                                    massive[i][j] = int(input(f"Введите элемент под индексом [{i}][{j}]: "))
-                                    break
-                                except ValueError:
-                                    print("Введите целое число.")
-                    print("Массив успешно заполнен вручную.")
-                    break
+                    massive = create_by_hand(rows, cols)
                 elif sub_choice == '2':
                     massive = np.random.randint(0, 101, size=(rows, cols))
                     print("Массив заполнен случайными числами от 0 до 100.")
